@@ -1,0 +1,9 @@
+<p class="article-meta">
+  <span>By {{ author }}</span>
+  <span aria-hidden="true">•</span>
+  <time datetime="{{ date | htmlDateString }}">Published {{ date | readableDate }}</time>
+  {% if updated %}
+    <span aria-hidden="true">•</span>
+    <time datetime="{{ updated | htmlDateString }}">Updated {{ updated | readableDate }}</time>
+  {% endif %}
+</p>

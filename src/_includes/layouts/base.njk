@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ metadata.language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }} | {{ metadata.title }}{% else %}{{ metadata.title }}{% endif %}</title>
+    <meta name="description" content="{{ description or metadata.description }}">
+    <link rel="canonical" href="{{ page.url | absoluteUrl(metadata.url) }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ metadata.title }}" href="{{ '/feed.xml' | absoluteUrl(metadata.url) }}">
+    <meta property="og:site_name" content="{{ metadata.title }}">
+    <meta property="og:title" content="{{ title or metadata.title }}">
+    <meta property="og:description" content="{{ description or metadata.description }}">
+    <meta property="og:type" content="{% if tags and 'post' in tags %}article{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ page.url | absoluteUrl(metadata.url) }}">
+    <meta property="og:locale" content="{{ metadata.locale }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ title or metadata.title }}">
+    <meta name="twitter:description" content="{{ description or metadata.description }}">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    {% if metadata.analytics.cloudflareToken %}
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ metadata.analytics.cloudflareToken }}"}'></script>
+    {% endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% include "components/header.njk" %}
+    <main id="main" class="wrapper">
+      {{ content | safe }}
+    </main>
+    {% include "components/footer.njk" %}
+  </body>
+</html>

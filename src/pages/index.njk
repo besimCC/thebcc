@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Home
+description: Independent Canadian news and analysis, Ontario-focused and written for a general Canadian audience.
+permalink: /
+---
+<section class="hero" aria-labelledby="home-title">
+  <p class="eyebrow">Independent Canadian news and analysis</p>
+  <h1 id="home-title">Quietly added to the thread.</h1>
+  <p class="lede">The bcc covers public power, institutions, law, politics, and civic life from an Ontario-first Canadian perspective.</p>
+</section>
+
+<section aria-labelledby="latest-title">
+  <h2 id="latest-title">Latest</h2>
+  <ol class="article-list">
+    {% for post in collections.posts | head(6) %}
+      <li class="article-card">
+        <p class="article-section">{{ post.data.section }}</p>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.description }}</p>
+        <p class="article-meta">
+          <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+          {% if post.data.updated %}
+            <span>Updated {{ post.data.updated | readableDate }}</span>
+          {% endif %}
+        </p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

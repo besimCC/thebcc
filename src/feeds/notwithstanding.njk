@@ -1,0 +1,28 @@
+---
+permalink: /notwithstanding/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ metadata.title }} — Notwithstanding</title>
+  <subtitle>Ontario and Canadian law, politics, institutions, and public power.</subtitle>
+  <link href="{{ '/notwithstanding/feed.xml' | absoluteUrl(metadata.url) }}" rel="self" />
+  <link href="{{ '/notwithstanding/' | absoluteUrl(metadata.url) }}" />
+  <updated>{{ collections.notwithstanding[0].date | dateToRfc3339 }}</updated>
+  <id>{{ '/notwithstanding/' | absoluteUrl(metadata.url) }}</id>
+  <author>
+    <name>{{ metadata.author.name }}</name>
+  </author>
+  {% for post in collections.notwithstanding %}
+    <entry>
+      <title>{{ post.data.title }}</title>
+      <link href="{{ post.url | absoluteUrl(metadata.url) }}" />
+      <updated>{% if post.data.updated %}{{ post.data.updated | dateToRfc3339 }}{% else %}{{ post.date | dateToRfc3339 }}{% endif %}</updated>
+      <id>{{ post.url | absoluteUrl(metadata.url) }}</id>
+      <summary>{{ post.data.description }}</summary>
+      <author>
+        <name>{{ post.data.author }}</name>
+      </author>
+    </entry>
+  {% endfor %}
+</feed>

@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+---
+<article class="article-body">
+  <p class="article-section">{{ section }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lede">{{ description }}</p>
+  {% include "components/article-meta.njk" %}
+
+  {% if updated %}
+    <div class="notice">
+      <strong>Updated:</strong> This article has been revised since publication. See the visible updated date above and the Corrections Policy for how changes are handled.
+    </div>
+  {% endif %}
+
+  {{ content | safe }}
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": {{ title | dump | safe }},
+      "description": {{ description | dump | safe }},
+      "datePublished": "{{ date | htmlDateString }}",
+      {% if updated %}"dateModified": "{{ updated | htmlDateString }}",{% else %}"dateModified": "{{ date | htmlDateString }}",{% endif %}
+      "author": {
+        "@type": "Person",
+        "name": {{ author | dump | safe }}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ metadata.title | dump | safe }}
+      },
+      "mainEntityOfPage": "{{ page.url | absoluteUrl(metadata.url) }}"
+    }
+  </script>
+</article>

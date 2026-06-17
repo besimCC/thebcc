@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Archive
+description: All published articles from the bcc.
+permalink: /archive/
+---
+<section class="archive-page" aria-labelledby="archive-title">
+  <h1 id="archive-title">Archive</h1>
+  <p>All published articles, newest first.</p>
+  <ol class="article-list">
+    {% for post in collections.posts %}
+      <li class="article-card">
+        <p class="article-section">{{ post.data.section }}</p>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        <p>{{ post.data.description }}</p>
+        <p class="article-meta">
+          <span>By {{ post.data.author }}</span>
+          <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+        </p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
